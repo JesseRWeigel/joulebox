@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>joulebox</title><style>
+:root{--bg:#fbfbf9;--fg:#1b1b18;--dim:#6b6b62;--line:#e0e0d8;--good:#2f6b3f;--warn:#8a5a12}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,
+"Segoe UI",Roboto,sans-serif;margin:0;padding:2.5rem 1.25rem 5rem}
+main{max-width:62rem;margin:0 auto}
+h1{font-size:1.85rem;margin:0 0 .35rem;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:2.75rem 0 .6rem}
+p.lede{color:var(--dim);margin:0 0 2rem;max-width:46rem}
+p{max-width:46rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.5rem 0 1rem}
+th,td{text-align:right;padding:.42rem .55rem;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+td{font-variant-numeric:tabular-nums}
+tr.best td{font-weight:700;color:var(--good)}
+.bar{display:inline-block;height:.55rem;background:var(--good);border-radius:1px;
+vertical-align:middle}
+.note{color:var(--dim);font-size:.85rem;max-width:46rem}
+code{background:#efefe8;padding:.1rem .3rem;border-radius:3px;font-size:.86em}
+.wrap{overflow-x:auto}
+@media (prefers-color-scheme:dark){
+:root{--bg:#16160f;--fg:#e8e8de;--dim:#9a9a8c;--line:#33332a;--good:#7fc08d;--warn:#d8a94a}
+code{background:#26261d}
+}
+</style></head><body><main><h1>joules per correct answer</h1><p class="lede">What it costs in energy for a local model to solve a problem, rather than how fast it answers. Power sampled at 100&nbsp;ms and integrated over the device's own timestamps, across 40 mechanically graded tasks.</p><p>The biggest model here is <code>gpt-oss:20b</code> and the most efficient per correct answer is <code>llama3.2:3b</code>. The biggest costs <b>10.92&times;</b> as many joules per problem solved.</p><div class="wrap"><table><thead><tr><th>model</th><th>size</th><th>correct</th><th>accuracy</th><th>net J</th><th>gross J</th><th>J / correct</th><th></th></tr></thead><tbody><tr class="best"><td>llama3.2:3b</td><td>6.0 GB</td><td>27/40</td><td>68%</td><td>330</td><td>922</td><td><b>12.2</b></td><td><span class="bar" style="width:150px"></span></td></tr><tr><td>gemma4:e4b</td><td>3.4 GB</td><td>37/40</td><td>92%</td><td>3,067</td><td>4,177</td><td><b>82.9</b></td><td><span class="bar" style="width:22px"></span></td></tr><tr><td>gpt-oss:20b</td><td>12.9 GB</td><td>38/40</td><td>95%</td><td>5,060</td><td>6,484</td><td><b>133.2</b></td><td><span class="bar" style="width:14px"></span></td></tr><tr><td>qwen3.5:9b</td><td>6.6 GB</td><td>30/40</td><td>75%</td><td>11,220</td><td>12,988</td><td><b>374.0</b></td><td><span class="bar" style="width:5px"></span></td></tr></tbody></table></div><p class="note">NET subtracts the measured idle draw over the same span, so it is what the work cost. GROSS is the whole integral, which is what the socket paid. The ranking uses net.</p><h2>The conditions these were taken in</h2><p>The card was shared with other work throughout. Interference can only ADD power to a window, so each task is scored on its minimum across repeats and the gap to the mean is published as contention. These are the numbers that bound what the table above means.</p><div class="wrap"><table><thead><tr><th>model</th><th>attempts</th><th>began contended</th><th>thin windows</th><th>idle floor</th><th>p5</th><th>peak</th></tr></thead><tbody><tr><td>gemma4:e4b</td><td>120</td><td>7</td><td>20</td><td>27.7 W</td><td>26.6 W</td><td>404 W</td></tr><tr><td>gpt-oss:20b</td><td>120</td><td>16</td><td>0</td><td>28.1 W</td><td>27.4 W</td><td>388 W</td></tr><tr><td>llama3.2:3b</td><td>120</td><td>36</td><td>49</td><td>28.9 W</td><td>28.5 W</td><td>403 W</td></tr><tr><td>qwen3.5:9b</td><td>120</td><td>22</td><td>11</td><td>27.7 W</td><td>26.6 W</td><td>459 W</td></tr></tbody></table></div><p class="note">A thin window is one integrated over fewer than six samples. At 100 ms and a sensor that updates every 89 ms, an answer that takes a fifth of a second is measured over a window up to two sampling periods longer than it took, which overstates the energy of fast answers. That biases against small models, so a small model winning is a conservative result.</p><p class="note"><a href="measured.json">measured.json</a> &middot; <a href="https://github.com/JesseRWeigel/joulebox">source</a></p></main></body></html>

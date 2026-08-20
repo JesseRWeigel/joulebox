@@ -1,0 +1,198 @@
+{
+ "categories": {
+  "arithmetic": 8,
+  "counting": 8,
+  "reasoning": 8,
+  "sequence": 8,
+  "strings": 8
+ },
+ "conditions": {
+  "gemma4:e4b": {
+   "attempts": 120,
+   "contended_starts": 7,
+   "idle_watts": 27.74,
+   "power_percentiles": {
+    "p0": 11.91,
+    "p10": 27.65,
+    "p100": 404.49,
+    "p25": 36.47,
+    "p5": 26.64,
+    "p50": 82.77,
+    "p75": 261.96,
+    "p90": 349.7
+   },
+   "sensor_period_ms": 95.2,
+   "thin_windows": 20
+  },
+  "gpt-oss:20b": {
+   "attempts": 120,
+   "contended_starts": 16,
+   "idle_watts": 28.09,
+   "power_percentiles": {
+    "p0": 13.92,
+    "p10": 28.28,
+    "p100": 388.4,
+    "p25": 49.17,
+    "p5": 27.4,
+    "p50": 129.55,
+    "p75": 292.19,
+    "p90": 352.82
+   },
+   "sensor_period_ms": 102.6,
+   "thin_windows": 0
+  },
+  "llama3.2:3b": {
+   "attempts": 120,
+   "contended_starts": 36,
+   "idle_watts": 28.94,
+   "power_percentiles": {
+    "p0": 16.27,
+    "p10": 29.38,
+    "p100": 403.03,
+    "p25": 44.3,
+    "p5": 28.52,
+    "p50": 93.41,
+    "p75": 251.71,
+    "p90": 343.73
+   },
+   "sensor_period_ms": 88.9,
+   "thin_windows": 49
+  },
+  "qwen3.5:9b": {
+   "attempts": 120,
+   "contended_starts": 22,
+   "idle_watts": 27.67,
+   "power_percentiles": {
+    "p0": 11.54,
+    "p10": 28.47,
+    "p100": 458.64,
+    "p25": 40.23,
+    "p5": 26.57,
+    "p50": 128.79,
+    "p75": 311.72,
+    "p90": 358.0
+   },
+   "sensor_period_ms": 90.9,
+   "thin_windows": 11
+  }
+ },
+ "key": "joules_per_correct_net",
+ "leaderboard": [
+  {
+   "accuracy": 0.675,
+   "contention_joules": 861.9,
+   "contention_share": 0.4833,
+   "correct": 27,
+   "gross_joules": 921.5,
+   "gross_joules_mean_estimator": 1783.4,
+   "idle_watts": 28.94,
+   "joules_per_correct_gross": 34.1,
+   "joules_per_correct_net": 12.2,
+   "model": "llama3.2:3b",
+   "net_joules": 329.7,
+   "seconds": 14.1,
+   "tasks": 40,
+   "thin_tasks": 24,
+   "tokens": 2747,
+   "undefined": false,
+   "warmup_joules": 9.54
+  },
+  {
+   "accuracy": 0.925,
+   "contention_joules": 2495.5,
+   "contention_share": 0.374,
+   "correct": 37,
+   "gross_joules": 4176.6,
+   "gross_joules_mean_estimator": 6672.1,
+   "idle_watts": 27.74,
+   "joules_per_correct_gross": 112.9,
+   "joules_per_correct_net": 82.9,
+   "model": "gemma4:e4b",
+   "net_joules": 3066.7,
+   "seconds": 36.0,
+   "tasks": 40,
+   "thin_tasks": 9,
+   "tokens": 4564,
+   "undefined": false,
+   "warmup_joules": 351.32
+  },
+  {
+   "accuracy": 0.95,
+   "contention_joules": 1755.2,
+   "contention_share": 0.213,
+   "correct": 38,
+   "gross_joules": 6484.2,
+   "gross_joules_mean_estimator": 8239.4,
+   "idle_watts": 28.09,
+   "joules_per_correct_gross": 170.6,
+   "joules_per_correct_net": 133.2,
+   "model": "gpt-oss:20b",
+   "net_joules": 5060.3,
+   "seconds": 46.3,
+   "tasks": 40,
+   "thin_tasks": 0,
+   "tokens": 7550,
+   "undefined": false,
+   "warmup_joules": 81.5
+  },
+  {
+   "accuracy": 0.75,
+   "contention_joules": 6894.8,
+   "contention_share": 0.3468,
+   "correct": 30,
+   "gross_joules": 12988.2,
+   "gross_joules_mean_estimator": 19883.0,
+   "idle_watts": 27.67,
+   "joules_per_correct_gross": 432.9,
+   "joules_per_correct_net": 374.0,
+   "model": "qwen3.5:9b",
+   "net_joules": 11220.3,
+   "seconds": 58.0,
+   "tasks": 40,
+   "thin_tasks": 8,
+   "tokens": 7666,
+   "undefined": false,
+   "warmup_joules": 1734.79
+  }
+ ],
+ "question": {
+  "answerable": true,
+  "biggest": "gpt-oss:20b",
+  "biggest_bytes": 12904531230,
+  "biggest_is_most_accurate": true,
+  "biggest_is_most_efficient": false,
+  "models": {
+   "gemma4:e4b": {
+    "accuracy": 0.925,
+    "bytes": 3418252901,
+    "joules_per_correct_net": 82.9
+   },
+   "gpt-oss:20b": {
+    "accuracy": 0.95,
+    "bytes": 12904531230,
+    "joules_per_correct_net": 133.2
+   },
+   "llama3.2:3b": {
+    "accuracy": 0.675,
+    "bytes": 5975174020,
+    "joules_per_correct_net": 12.2
+   },
+   "qwen3.5:9b": {
+    "accuracy": 0.75,
+    "bytes": 6584805620,
+    "joules_per_correct_net": 374.0
+   }
+  },
+  "most_accurate": "gpt-oss:20b",
+  "most_efficient": "llama3.2:3b",
+  "ratio_biggest_to_best": 10.92
+ },
+ "sizes": {
+  "gemma4:e4b": 3418252901,
+  "gpt-oss:20b": 12904531230,
+  "llama3.2:3b": 5975174020,
+  "qwen3.5:9b": 6584805620
+ },
+ "tasks": 40,
+ "undefined": []
+}
